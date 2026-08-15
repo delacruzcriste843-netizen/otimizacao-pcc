@@ -1,0 +1,25 @@
+# JOAOZINH OPTIMIZER — melhorias de desempenho
+
+- [x] Identificar leituras síncronas que travam a janela durante o redimensionamento.
+- [x] Mover telemetria e atualizações pesadas para workers em segundo plano.
+- [x] Reduzir repinturas durante o arraste e redimensionamento da janela.
+- [x] Adicionar controle manual da taxa de atualização do painel.
+- [x] Adicionar resumo de saúde do sistema e atalhos de atualização segura.
+- [x] Executar testes de fumaça e empacotar uma versão atualizada para Windows.
+- [x] Criar perfil de sensibilidade exclusivo para FiveM com ajuste reversível do mouse do Windows.
+- [x] Salvar e restaurar o valor anterior de sensibilidade aplicado pelo aplicativo.
+- [x] Criar interface FiveM com indicador de valor, aplicação e restauração explícitas.
+- [x] Testar e empacotar a versão com o perfil FiveM.
+- [x] Criar painel que recebe código e descrição de mudança sem executar o conteúdo.
+- [x] Salvar rascunhos localmente e exportar um pacote de atualização compartilhável.
+- [x] Adicionar a nova tela ao menu do JOAOZINH OPTIMIZER.
+- [x] Testar e empacotar a versão com o painel de atualizações.
+- [x] Corrigir o script de compilação para entregar toda a pasta portátil necessária ao executável.
+- [x] Criar um guia curto de distribuição sem Python e de solução para DLL ausente.
+- [x] Validar a estrutura do pacote portátil antes de enviar a versão atualizada.
+- [x] Chamar o PyInstaller pelo Python do ambiente virtual em vez do PATH global.
+- [x] Tornar o uso do ícone opcional e validar o caminho antes de empacotar.
+- [x] Atualizar as instruções e validar o novo fluxo de compilação.
+- [ ] Adicionar automação de compilação em Windows para gerar a versão portátil sem Python.
+- [ ] Preparar o artefato de download e as instruções de publicação no GitHub.
+- [ ] Validar a configuração de automação e atualizar a documentação de distribuição.

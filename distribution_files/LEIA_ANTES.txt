@@ -1,0 +1,10 @@
+JOAOZINH OPTIMIZER — VERSAO PORTATIL
+
+1. Extraia o ZIP inteiro antes de abrir.
+2. Mantenha a pasta _internal ao lado de JOAOZINH_OPTIMIZER.exe.
+3. Abra INICIAR_JOAOZINH.bat ou JOAOZINH_OPTIMIZER.exe.
+4. Nao copie somente o arquivo EXE para a Area de Trabalho.
+
+Esta versao nao exige Python no computador de quem vai usar.
+
+Se o Windows SmartScreen aparecer, confira a origem do arquivo antes de prosseguir. Para distribuir amplamente, recomenda-se assinatura de codigo do executavel.
