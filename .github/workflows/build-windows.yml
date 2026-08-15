@@ -1,0 +1,46 @@
+name: Gerar JOAOZINH OPTIMIZER Portátil
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  build-portable:
+    runs-on: windows-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Preparar Python de compilação
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependências
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Gerar ícone e aplicativo Windows
+        shell: pwsh
+        run: |
+          python scripts/create_icon.py
+          python -m PyInstaller --noconfirm --clean --onedir --windowed --name JOAOZINH_OPTIMIZER --icon assets/joaozinh_icon.ico --add-data "assets;assets" --collect-all PySide6 --paths src main.py
+          New-Item -ItemType Directory -Force -Path release/JOAOZINH_OPTIMIZER_PORTATIL | Out-Null
+          Copy-Item -Path dist/JOAOZINH_OPTIMIZER/* -Destination release/JOAOZINH_OPTIMIZER_PORTATIL -Recurse -Force
+          Copy-Item distribution_files/INICIAR_JOAOZINH.bat release/JOAOZINH_OPTIMIZER_PORTATIL/INICIAR_JOAOZINH.bat
+          Copy-Item distribution_files/LEIA_ANTES.txt release/JOAOZINH_OPTIMIZER_PORTATIL/LEIA_ANTES.txt
+          Compress-Archive -Path release/JOAOZINH_OPTIMIZER_PORTATIL -DestinationPath JOAOZINH_OPTIMIZER_PORTATIL.zip -Force
+
+      - name: Enviar pacote portátil
+        uses: actions/upload-artifact@v4
+        with:
+          name: JOAOZINH_OPTIMIZER_PORTATIL
+          path: JOAOZINH_OPTIMIZER_PORTATIL.zip
+          if-no-files-found: error
+          retention-days: 30
